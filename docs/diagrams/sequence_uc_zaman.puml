@@ -1,0 +1,87 @@
+@startuml
+title Üç zaman: derleme / indeksleme / sorgu\n(görüntü analizi yalnızca indeksleme zamanında)
+autonumber "<b>0."
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+box "PC (derleme zamanı)" #F2F2F2
+  participant "build_concepts.py" as BC
+end box
+
+box "Cihaz — İndeksleme alt sistemi (arka plan)" #E8F0FE
+  participant "WorkManager" as WM
+  participant "IndexingWorker" as IW
+  participant "MediaStore" as MS
+  participant "ImagePreprocessor" as PP
+  participant "ImageEncoder\n(ONNX CLIP ViT-B/32)" as IE #FFD7D7
+  participant "ZeroShotTagger" as ZT
+end box
+
+box "Cihaz — Veri" #FFF8E1
+  collections "assets\n(modeller, concept_emb.bin)" as AS
+  database "VectorStore\n(mmap fp16)" as VS
+  database "Room\n(photos, tags_fts)" as DB
+end box
+
+box "Cihaz — Sorgu alt sistemi (ön plan)" #E6F4EA
+  actor Kullanıcı as U
+  participant "SearchViewModel" as VM
+  participant "TurkishQueryNormalizer" as QN
+  participant "ConceptMatcher\n(Yol A)" as CM
+  participant "TextEncoder\n(ONNX, Yol B)" as TE
+  participant "VectorSearcher" as VSr
+  participant "ResultFusion" as RF
+end box
+
+== 1. Derleme zamanı (PC, bir kez) ==
+BC -> BC : TR kavram sözlüğü (~1–5k ifade)\n→ çok dilli metin kodlayıcı
+BC --> AS : concept_emb.bin (APK ile paketlenir)\n// C ∈ R^(K×512), fp16
+
+== 2. İndeksleme zamanı (cihaz, arka plan, O(N) — bir kez) ==
+WM -> IW : doWork() (şarjda / boşta)
+activate IW
+IW -> MS : yeni/değişen URI'ler (generation > son)
+MS --> IW : N fotoğraf
+loop her fotoğraf i ∈ N
+  IW -> PP : decode + 224 px + normalize
+  PP -> IE : pixel_values
+  activate IE
+  IE --> IW : v_i ∈ R^512
+  deactivate IE
+  IW -> VS : append(fp16(v_i))  // 1 KB
+  IW -> ZT : v_i
+  ZT -> AS : C (bir kez yüklenir, bellekte)
+  ZT -> ZT : v_i · C^T  (K nokta çarpımı)\neşik / top-k
+  ZT -> DB : Türkçe etiketler → tags_fts
+end
+deactivate IW
+
+== 3. Sorgu zamanı (ön plan — görüntü modeli YOK) ==
+U -> VM : "sahilde köpekler"
+activate VM
+VM -> QN : normalize (İ/ı, küçük harf, ek ayırma)
+QN --> VM : "sahil köpek"
+par Yol A (sıfır ML)
+  VM -> CM : kavram eşle
+  CM -> DB : FTS MATCH
+  DB --> CM : aday listesi A
+else Yol B (yalnızca metin modeli)
+  VM -> TE : tokenize + kodla  // O(1)
+  TE --> VM : q ∈ R^512
+  VM -> VSr : q
+  VSr -> VS : mmap oku
+  VSr -> VSr : N × 512 nokta çarpımı + top-K\n// O(N·d), 10k → ~5 M MAC
+  VSr --> VM : aday listesi B
+end
+VM -> RF : RRF / α-ağırlıklı füzyon
+RF --> VM : sıralı sonuçlar
+VM --> U : ResultsGrid
+deactivate VM
+
+note over IE
+  ImageEncoder yalnızca
+  IndexingWorker'dan çağrılır.
+  Sorgu bölümünde hiçbir okla
+  bağlanmaz (E7 Perfetto ile doğrulanır).
+end note
+@enduml

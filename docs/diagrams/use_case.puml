@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+actor Kullanici
+actor "MediaStore" as MS <<sistem>>
+actor "Zamanlayıcı\n(WorkManager)" as WM <<zaman>>
+rectangle "Türkçe Galeri Arama" {
+  usecase "Medya izni ver" as UC1
+  package "İndeksleme (çevrimdışı)" {
+    usecase "Galeriyi indeksle" as UC2
+    usecase "Değişiklikleri eşitle" as UC3
+    usecase "Görüntüyü vektörle" as V
+    usecase "Türkçe etiket ata" as T
+  }
+  package "Arama (sorgu zamanı)" {
+    usecase "Türkçe istemle ara" as UC4
+    usecase "İstemi normalize et" as N
+    usecase "Benzerliğe göre sırala" as S
+    usecase "Sözlük dışı istemi kodla\n(Yol B)" as B
+    usecase "Tarih/albüm filtrele" as F
+    usecase "Sonucu görüntüle/paylaş" as UC5
+    usecase "Benzer fotoğraf bul" as UC6
+  }
+  usecase "İndeksi yönet" as UC7
+}
+Kullanici --> UC1
+Kullanici --> UC4
+Kullanici --> UC6
+Kullanici --> UC7
+WM --> UC2
+MS --> UC3
+UC2 ..> V : <<include>>
+UC2 ..> T : <<include>>
+UC3 ..> V : <<include>>
+UC4 ..> N : <<include>>
+UC4 ..> S : <<include>>
+B ..> UC4 : <<extend>>
+F ..> UC4 : <<extend>>
+UC5 ..> UC4 : <<extend>>
+@enduml

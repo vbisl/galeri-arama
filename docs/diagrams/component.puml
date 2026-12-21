@@ -1,0 +1,45 @@
+@startuml
+package "UI (Compose)" { [SearchScreen]; [ResultsGrid] }
+package "Sunum" { [SearchViewModel]; [IndexStatusViewModel] }
+package "Sorgu Alt Sistemi" {
+  [TurkishQueryNormalizer]
+  [ConceptMatcher\n(Yol A)] as CM
+  [TextEncoder\n(ONNX, Yol B)] as TE
+  [VectorSearcher]
+  [ResultFusion]
+}
+package "İndeksleme Alt Sistemi" {
+  [IndexingWorker\n(WorkManager)] as IW
+  [MediaScanner]
+  [ImagePreprocessor]
+  [ImageEncoder\n(ONNX CLIP ViT-B/32)] as IE
+  [ZeroShotTagger]
+}
+package "Veri" {
+  database "Room\n(photos, tags_fts)" as DB
+  [VectorStore\n(mmap fp16)] as VS
+  artifact "assets:\nmodeller, concept_emb.bin" as A
+}
+node "Android MediaStore" as MS
+
+[SearchScreen] --> [SearchViewModel]
+[SearchViewModel] --> [TurkishQueryNormalizer]
+[TurkishQueryNormalizer] --> CM
+[TurkishQueryNormalizer] --> TE
+CM --> DB
+TE --> [VectorSearcher]
+[VectorSearcher] --> VS
+CM --> [ResultFusion]
+[VectorSearcher] --> [ResultFusion]
+[ResultFusion] --> [ResultsGrid]
+
+IW --> [MediaScanner]
+[MediaScanner] --> MS
+IW --> [ImagePreprocessor]
+[ImagePreprocessor] --> IE
+IE --> VS
+IE --> [ZeroShotTagger]
+[ZeroShotTagger] --> A
+[ZeroShotTagger] --> DB
+[IndexStatusViewModel] --> IW
+@enduml

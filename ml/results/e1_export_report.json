@@ -1,0 +1,23 @@
+{
+  "text_fp32": {
+    "min_cos": 0.9999999403953552,
+    "mean_cos": 1.0,
+    "size_mb": 515.6
+  },
+  "text_int8": {
+    "min_cos": 0.9848499894142151,
+    "mean_cos": 0.994037926197052,
+    "size_mb": 129.3
+  },
+  "image_fp32": {
+    "min_cos": 0.9999998807907104,
+    "mean_cos": 1.0,
+    "size_mb": 335.3
+  },
+  "image_int8": {
+    "min_cos": 0.9463226199150085,
+    "mean_cos": 0.9641590118408203,
+    "size_mb": 84.5
+  },
+  "tr_color_smoke_int8": "5/5"
+}

@@ -1,0 +1,20 @@
+# Python
+ml/.venv/
+__pycache__/
+*.pyc
+
+# Büyük dosyalar (modeller, veri setleri, sonuçlar yeniden üretilebilir)
+ml/models/
+ml/data/
+ml/results/*.npy
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# Yedekler (eski model çıktıları, ~1 GB)
+ml/_backup_*/
