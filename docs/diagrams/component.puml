@@ -1,6 +1,12 @@
 @startuml
-package "UI (Compose)" { [SearchScreen]; [ResultsGrid] }
-package "Sunum" { [SearchViewModel]; [IndexStatusViewModel] }
+package "UI (Compose)" {
+  [SearchScreen]
+  [ResultsGrid]
+}
+package "Sunum" {
+  [SearchViewModel]
+  [IndexStatusViewModel]
+}
 package "Sorgu Alt Sistemi" {
   [TurkishQueryNormalizer]
   [ConceptMatcher\n(Yol A)] as CM

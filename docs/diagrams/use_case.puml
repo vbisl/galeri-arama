@@ -1,6 +1,6 @@
 @startuml
 left to right direction
-actor Kullanici
+actor "Kullanıcı" as Kullanici
 actor "MediaStore" as MS <<sistem>>
 actor "Zamanlayıcı\n(WorkManager)" as WM <<zaman>>
 rectangle "Türkçe Galeri Arama" {
