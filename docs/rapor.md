@@ -144,19 +144,18 @@ Table: **Tablo 5.** PicQuery [4] ile karşılaştırma
 
 ## 3.1. Kilometre Taşları ve Tarihleri
 
-Önce uçtan uca çalışan bir sürüm (MVP) çıkarılacak, deneyler bu sürüm üzerinde koşulacaktır. Takvim, dönem sonu final haftasına (Ocak 2027 başı) göre hazırlanmıştır.
+Proje vize yerine geçmektedir; ön rapordan sonra kaynak kodlar savunma tarihine kadar GitHub'a yüklenecek ve proje savunmada sunulacaktır. Savunma tarihi henüz kesinleşmemiştir; takvim 29 Aralık 2026 tahminine göre hazırlanmıştır. Önce uçtan uca çalışan bir sürüm (MVP) çıkarılacak, deneyler bu sürüm üzerinde koşulacaktır.
 
 Table: **Tablo 6.** Kilometre taşları
 
 | # | Tarih | Kilometre taşı | Doğrulama ölçütü |
 |---|---|---|---|
 | K0 | 21.12.2026 | Ön rapor; model dönüşümü (E1) | 4 ONNX modeli doğrulandı |
-| K1 | 24.12.2026 | Android iskeleti, ONNX Runtime, Kotlin tokenizer | Cihazdaki metin vektörü PC ile aynı (kosinüs > 0,999) |
-| K2 | 28.12.2026 | İndeksleme alt sistemi (WorkManager, VectorStore, Türkçe etiketler) | Test galerisi arka planda indekslendi |
-| K3 | 31.12.2026 | Sorgu alt sistemi (Yol A, Yol B, füzyon), arama ekranı | **MVP:** telefonda uçtan uca Türkçe arama |
-| K4 | 03.01.2027 | Veri hazırlığı ve PC deneyleri (E2–E4) | Recall/nDCG tabloları |
-| K5 | 06.01.2027 | Cihaz deneyleri (E5–E7) | Gecikme, bellek, pil ölçümleri ve Perfetto izleri |
-| K6 | 09.01.2027 | Final raporu, demo videosu, sunum | Teslim |
+| K1 | 23.12.2026 | **MVP:** Android iskeleti, ONNX Runtime, Kotlin tokenizer, indeksleme ve sorgu alt sistemleri | Uçtan uca Türkçe arama; cihazdaki metin vektörü PC ile aynı (kosinüs > 0,999) |
+| K2 | 24.12.2026 | PC doğruluk deneyleri (E2–E4) | Recall/mAP/nDCG tabloları |
+| K3 | 26.12.2026 | Telefonda kurulum ve cihaz deneyleri (E5–E7) | Gecikme, bellek, pil ölçümleri; sorguda görüntü modeli çağrısı yok |
+| K4 | 28.12.2026 | Kaynak kodların GitHub'a yüklenmesi; README, demo videosu, sunum | Kod, README ve demo GitHub'da |
+| K5 | ~29.12.2026 | Proje savunması (tarih kesinleşmedi) | Canlı demo ve deney sonuçları |
 
 Başlıca riskler ve önlemler: tokenizer taşıma hatasına karşı PC ile token düzeyinde birim testleri; görüntü int8 doğruluk kaybına karşı fp16 görüntü modeli; MagicOS arka plan kısıtlarına karşı ön plan servisi ve pil optimizasyonu muafiyeti.
 
