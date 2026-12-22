@@ -22,7 +22,7 @@ Rapor resmi şablona (Proje_Mobil_26.pdf) göre yeniden düzenlendi.
 - E7 kanıtı: görüntü modeli açılış/çağrı sayaçları + emülatörde Perfetto izi.
 - Use-case ve bileşen çizenekleri koddaki 0.5 hâline getirildi (albüm seçimi, arama yolu seçimi, eşik gevşetme, benzer fotoğraf, ölçüm ekranı). Tarih filtresi kodda olmadığı için çıkarıldı.
 - CLIP XM3600 TR R@10: fp32 53,8, int8 (uygulama 0.1) 49,9. İki değer de doğru, farklı model sürümlerine ait.
-- Uzunluk: gövde 10 sayfa (sınırda). Honor 400 değerleri Tablo 5'teki "bekleniyor" hücrelerine yazılacak; sayfa sayısı değişmemeli.
+- Referanslar 31 → 17 (Akif istedi, 22.12); gövde 9 sayfa.
 
 ## Honor 400 ölçümü işlendi (22 Aralık 2026, 23:02 ölçümü)
 

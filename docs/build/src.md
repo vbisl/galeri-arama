@@ -20,29 +20,29 @@ Table: **Tablo 1.** Aday yöntemlerin karşılaştırılması
 |---|---|---|---|---|
 | A | EXIF, tarih, dosya adı | ✗ | ✓ | İçerik analizi yok; yalnızca taban çizgisi |
 | B | ML Kit Image Labeling [@mlkit] + Türkçe sözlük | ✓ | ✓\* | ~400 sabit İngilizce etiket; bileşik istem yok |
-| C | Altyazı üretimi (BLIP [@blip]) → çeviri → metin indeksi | ✓ | ✓ | Cihazda çok ağır; hatalar birikir |
+| C | Altyazı üretimi → çeviri → metin indeksi | ✓ | ✓ | Cihazda çok ağır; hatalar birikir |
 | D | İkili kodlayıcı CLIP [@clip] (PicQuery [@picquery]) | ✓ | ~ | Türkçe yok; Çince için sorguda çeviri modeli |
 | E | Sorguyu TR→EN çevir + İngilizce CLIP | ✓ | ✗ | Sorguda ayrı bir çeviri modeli gerekir |
-| F | Damıtılmış çok dilli metin kodlayıcı + CLIP [@reimers; @mclip] | ✓ | ~ | Türkçe başarımı zayıf çıktı (Tablo 4) |
+| F | Damıtılmış çok dilli metin kodlayıcı + CLIP [@reimers] | ✓ | ~ | Türkçe başarımı zayıf çıktı (Tablo 4) |
 | F' | Doğrudan çok dilli eğitilmiş SigLIP 2 [@siglip2] | ✓ | ~ | Modeller büyük; nicemleme şart |
 | G | Bulut API | ✗ | ✗ | Gizlilik; çevrimdışı değil |
 
 \* Yalnızca ML Kit indeksleme zamanında çalıştırılırsa. ~ : sorguda görüntü analizi yok, yalnızca istemi kodlayan bir metin modeli var.
 
-**İkili kodlayıcılar.** CLIP [@clip], görüntü ve metni karşıtsal öğrenmeyle ortak bir vektör uzayına eşleyen, görüntü kolu Vision Transformer [@vit] olan bir modeldir; İngilizce metin kolu Türkçe istemleri kodlayamaz. Reimers ve Gurevych [@reimers] İngilizce bir öğretmenin cümle vektörlerini çok dilli bir öğrenciye bilgi damıtmayla aktarmıştır; `clip-ViT-B-32-multilingual-v1` bu yöntemle CLIP metin uzayına hizalanmış bir DistilmBERT [@distilbert] öğrencisidir. M-CLIP [@mclip] aynı fikri XLM-R ile uygular. SigLIP [@siglip] karşıtsal kaybı sigmoid kaybıyla değiştirir; SigLIP 2 [@siglip2] çok dilli veriyle eğitilmiştir ve Türkçeyi doğrudan destekler. MobileCLIP [@mobileclip] ve MobileCLIP2 [@mobileclip2] mobil için optimize edilmiştir ancak yalnızca İngilizcedir.
+**İkili kodlayıcılar.** CLIP [@clip], görüntü ve metni karşıtsal öğrenmeyle ortak bir vektör uzayına eşleyen, görüntü kolu Vision Transformer [@vit] olan bir modeldir; İngilizce metin kolu Türkçe istemleri kodlayamaz. Reimers ve Gurevych [@reimers] İngilizce bir öğretmenin cümle vektörlerini çok dilli bir öğrenciye bilgi damıtmayla aktarmıştır; `clip-ViT-B-32-multilingual-v1` bu yöntemle CLIP metin uzayına hizalanmış bir DistilmBERT öğrencisidir. SigLIP 2 [@siglip2] karşıtsal kayıp yerine sigmoid kayıpla ve çok dilli veriyle eğitilmiştir; Türkçeyi doğrudan destekler. Mobil için optimize edilmiş MobileCLIP ailesi ise yalnızca İngilizcedir.
 
-**PicQuery.** Şablonda referans gösterilen PicQuery [@picquery] (MIT lisansı) depodan incelenmiştir. V1 (Kotlin + Compose) OpenAI CLIP ya da MobileCLIP'i ONNX Runtime ile çalıştırır, görüntüleri önceden vektörler, sorguda metin kodlayıcı + benzerlik + top-K uygular ve Çince istemleri **ML Kit Translate** ile İngilizceye çevirir. V2 (Flutter) MobileCLIP2-S0 ve cihazda ayrı bir çeviri modeli kullanır. Yani PicQuery çok dilliliği yaklaşım E ile çözer; iOS'taki Queryable [@queryable] de aynı ön-indeksleme fikrine dayanır.
+**PicQuery.** Şablonda referans gösterilen PicQuery [@picquery] (MIT lisansı) depodan incelenmiştir. V1 (Kotlin + Compose) OpenAI CLIP ya da MobileCLIP'i ONNX Runtime ile çalıştırır, görüntüleri önceden vektörler, sorguda metin kodlayıcı + benzerlik + top-K uygular ve Çince istemleri **ML Kit Translate** ile İngilizceye çevirir. V2 (Flutter) MobileCLIP2-S0 ve cihazda ayrı bir çeviri modeli kullanır. Yani PicQuery çok dilliliği yaklaşım E ile çözer.
 
 **Seçim ve gerekçe.** Başlangıçta F (CLIP ViT-B/32 + damıtılmış metin kodlayıcı) seçilmiş, ancak Türkçe karşılaştırmada (Tablo 4) zayıf kalınca F' (SigLIP 2 base/16-224 [@siglip2hf]) yaklaşımına geçilmiştir. Yöntem, F' ile B-benzeri bir sözlük yolunun hibritidir (Yol A + Yol B). Bileşenler:
 
 - **Model:** SigLIP 2 base/16-224, görüntü ve metin kodlayıcı ayrı ONNX dosyaları, 768 boyutlu ortak uzay.
 - **Çalışma zamanı:** ONNX Runtime Android 1.32 [@ort] (CPU). NNAPI Android 15'te kullanımdan kaldırıldığı için [@nnapi] kullanılmadı. ONNX Runtime'ın telemetrisi kapatıldı, uygulamadan internet izni kaldırıldı.
 - **Belirteçleyici:** SigLIP 2'nin 256.000 belirteçlik sözlüğü Kotlin'e taşındı ve Latin harfli belirteçlere (115.931) budandı; Latin harfli metinlerde belirteçleme değişmez.
-- **Vektör araması:** mmap fp16 vektörler üzerinde kaba kuvvet kosinüs + yığın tabanlı top-K; HNSW [@hnsw] ve FAISS [@faiss] gerekmedi (bkz. 1.1.3).
+- **Vektör araması:** mmap fp16 vektörler üzerinde kaba kuvvet kosinüs + yığın tabanlı top-K; 50 bin vektörde bile ~44 ms olduğundan HNSW gibi yaklaşık arama yapıları gerekmedi.
 - **Füzyon:** ağırlıklı Reciprocal Rank Fusion (RRF) [@rrf].
 - **Türkçe normalizasyon:** İ/ı'ya duyarlı küçük harf, kesme işaretinden sonraki ekin atılması, sözlük kılavuzlu ek ayırma (çoğul, iyelik, durum, -lı/-sız; ünsüz yumuşaması ve ünlü uyumu denetimi).
 
-**Yeniden kullanım ve nicemleme.** Model ince ayar yapılmadan (zero-shot) yeniden kullanılır. Klasik dinamik int8 nicemleme [@quant] SigLIP 2'yi bozmuş (Türkçe R@10 77,1 → 30,5); ağırlıkların 32'lik bloklar hâlinde 8 bit nicemlenmesi ise kaybı neredeyse sıfırlamıştır (76,9). Uygulamadaki modeller 180 MB (metin) + 104 MB (görüntü) boyutundadır; APK 345 MiB'dir.
+**Yeniden kullanım ve nicemleme.** Model ince ayar yapılmadan (zero-shot) yeniden kullanılır. Klasik dinamik int8 nicemleme SigLIP 2'yi bozmuş (Türkçe R@10 77,1 → 30,5); ağırlıkların 32'lik bloklar hâlinde 8 bit nicemlenmesi ise kaybı neredeyse sıfırlamıştır (76,9). Uygulamadaki modeller 180 MB (metin) + 104 MB (görüntü) boyutundadır; APK 345 MiB'dir.
 
 ### 1.1.2. Veri Setleri
 
@@ -55,8 +55,7 @@ Table: **Tablo 2.** Değerlendirilen veri setleri ve seçilme nedenleri
 | XM3600 [@xm3600] | Kullanıldı | 3.600 fotoğraf; aynı fotoğrafa insan yazımı Türkçe (7.233) ve İngilizce (7.200) açıklama, TR/EN kıyası |
 | COCO val2017 [@coco] → Türkçe | Kullanıldı | Rastgele 1.000 fotoğraf; en az 3 ilgili fotoğrafı olan 75 Türkçe nesne adı; galeri tipi kısa, çok-ilgili sorgu |
 | Etiketsiz havuz 1k–50k | Kullanıldı | Yalnızca hız ölçümü (ölçeklenme) |
-| xFlickr&CO [@iglue], TasvirEt [@tasviret] | Yedek | İnsan yazımı Türkçe altyazılar; XM3600 yeterli olduğundan kullanılmadı |
-| Türkçe MS COCO [@trcoco1; @trcoco2] | Yedek | İnsan doğrulamalı Türkçe COCO altyazıları |
+| xFlickr&CO, TasvirEt, Türkçe MS COCO | Yedek | İnsan yazımı Türkçe altyazılar; XM3600 yeterli olduğundan kullanılmadı |
 
 COCO sorgu setinde kategori adlarının Türkçe karşılıkları elle yazılmış, 3.000 pikselden (fotoğrafın ~%1'i) küçük nesneler ilgili sayılmamıştır. 75 istemin 53'ü Yol A sözlüğünde bulunmaktadır. Altyazı setleri "bir açıklama → bir doğru fotoğraf" yapısındadır ve Recall@K ile ölçülür; COCO seti ise galerideki kısa ve çok-ilgili sorguları temsil eder. CLIP ve SigLIP'in eğitim verisi açık olmadığından sızıntı riski vardır; yorumlar göreli karşılaştırmalara dayandırılmıştır.
 
