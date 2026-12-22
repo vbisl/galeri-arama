@@ -24,10 +24,16 @@ Rapor resmi şablona (Proje_Mobil_26.pdf) göre yeniden düzenlendi.
 - CLIP XM3600 TR R@10: fp32 53,8, int8 (uygulama 0.1) 49,9. İki değer de doğru, farklı model sürümlerine ait.
 - Uzunluk: gövde 10 sayfa (sınırda). Honor 400 değerleri Tablo 5'teki "bekleniyor" hücrelerine yazılacak; sayfa sayısı değişmemeli.
 
+## Honor 400 ölçümü işlendi (22 Aralık 2026, 23:02 ölçümü)
+
+- Tablo 5 artık yalnızca Honor 400 değerlerini içeriyor (emülatör sütunu kaldırıldı; emülatör yalnızca Perfetto izi için anılıyor).
+- H1: Yol B için iki ayrı ölçümden tahminle ~85 ms (karşılanıyor); Yol A 10 bin fotoğrafta doğrudan ölçülmedi. H2: 1.536 B = 1,5 KiB, 1,5 KB (1.500 B) okunursa 36 B aşım; raporda ikisi de yazılı.
+- İndeksleme 233 fotoğraflık tura ait; pil 62 sn'lik turda değişmedi, 1.000 fotoğraf başına pil ölçülmüş sayılmadı; tepe bellek yok. Bunlar raporda belirtildi.
+
 ## Eksik kalan noktalar
 
-1. **Honor 400 ölçümleri** (Tablo 5, H1, E5–E7 durumları, takvim K4) ve SoC/RAM bilgisi. Rapor bunlar gelince son hâline gelecek.
-2. **E4 (morfoloji)** yapılmadı; planlandı olarak duruyor.
+1. **E4 (morfoloji)** yapılmadı; planlandı olarak duruyor.
+2. **Pil tüketimi** ve indeksleme sırasında tepe bellek ölçülmedi.
 3. **H5** (çeviri sonrası CLIP ile kıyas) sınanmadı.
 4. Eşik (0,075) aynı 75 istemde seçildi, bağımsız sette sınanmadı (raporda belirtildi).
 5. Savunma tarihi kesinleşince Tablo 7 güncellenmeli.

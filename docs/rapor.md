@@ -8,7 +8,7 @@ Projenin amacı, Android galerisindeki fotoğrafların Türkçe doğal dil istem
 2. **İndeksleme zamanı (cihaz, arka plan):** Her fotoğraf bir kez SigLIP 2 görüntü kodlayıcısından geçirilir; 768 boyutlu vektörü fp16 olarak saklanır ve kavram vektörleriyle çarpılarak en fazla 8 Türkçe etiket üretilir.
 3. **Sorgu zamanı (ön plan):** İstem Türkçe normalizasyondan geçer. **Yol A** kavram sözlüğü ve tam metin araması (FTS) ile hiç model çalıştırmadan sonuç üretir; **Yol B** yalnızca istemi metin kodlayıcıyla vektöre çevirip saklı vektörlerle kosinüs benzerliği hesaplar. **Hibrit** mod iki listeyi ağırlıklı füzyonla birleştirir.
 
-Bu yöntem Kotlin ile bir Android uygulaması olarak gerçeklenmiştir (sürüm 0.5). Aşağıda yapılmış deneyler **ölçüldü**, henüz yapılmamış olanlar **planlandı** olarak ayrıca belirtilmiştir.
+Bu yöntem Kotlin ile bir Android uygulaması olarak gerçeklenmiş (sürüm 0.5) ve Honor 400 telefonda ölçülmüştür. Aşağıda yapılmış deneyler **ölçüldü**, henüz yapılmamış olanlar **planlandı** olarak ayrıca belirtilmiştir.
 
 ## 1.1. Önerilen Yöntemin Geliştirilmesi/Yeniden Kullanımı
 
@@ -74,41 +74,42 @@ Table: **Tablo 3.** Deneyler ve durumları
 | E2 | Türkçe doğruluk, model karşılaştırması (XM3600, COCO) | Ölçüldü (PC) |
 | E3 | Arama yolları, benzerlik eşiği ve füzyon ağırlığı (COCO) | Ölçüldü (PC) |
 | E4 | Türkçe morfoloji normalizasyonunun etkisi | Planlandı |
-| E5 | Ölçeklenme (1k–50k vektör) | Emülatörde ölçüldü; Honor 400 bekleniyor |
-| E6 | İndeksleme maliyeti (hız, pil, ısı) | Emülatörde ölçüldü; Honor 400 bekleniyor |
-| E7 | Sorguda görüntü analizi yok | Emülatörde ölçüldü; Honor 400 bekleniyor |
+| E5 | Ölçeklenme (1k–50k vektör) | Ölçüldü (Honor 400) |
+| E6 | İndeksleme maliyeti (hız, pil, ısı) | Hız ölçüldü (Honor 400); pil ölçülemedi |
+| E7 | Sorguda görüntü analizi yok | Ölçüldü (Honor 400 + emülatör) |
 
 Table: **Tablo 4.** E2: model karşılaştırması (PC, ince ayar yok)
 
 | Model | Boyut (metin + görüntü) | TR R@1 | TR R@10 | EN R@10 | mAP | P@10 |
 |---|---|---|---|---|---|---|
 | CLIP B/32 + çok dilli metin, fp32 | 516 + 335 MB | 21,1 | 53,8 | 70,3 | 36,3 | 42,5 |
-| Aynısı, int8 (uygulama 0.1) | 129 + 92 MB | 19,0 | 49,9 | 68,5 | 30,9 | 35,7 |
+| Aynısı, int8 (uyg. 0.1) | 129 + 92 MB | 19,0 | 49,9 | 68,5 | 30,9 | 35,7 |
 | SigLIP 2 base/16, fp32 | 1.501 MB | 44,4 | 77,1 | 89,0 | 69,3 | 75,6 |
 | SigLIP 2, dinamik int8 | 168 + 92 MB | 10,6 | 30,5 | 68,0 | 28,1 | 33,4 |
-| **SigLIP 2, 8 bit blok (uygulama)** | 180 + 104 MB | **44,3** | **76,9** | **89,0** | **69,1** | **75,4** |
+| **SigLIP 2, 8 bit blok (uyg. 0.2+)** | 180 + 104 MB | **44,3** | **76,9** | **89,0** | **69,1** | **75,4** |
 
 **E2 sonuçları.** R@K: XM3600; mAP ve P@10: COCO. SigLIP 2, Türkçe R@10'da CLIP tabanlı çözümü 23 puan, COCO mAP'de 33 puan geçmiştir. Türkçe/İngilizce R@10 oranı SigLIP 2'de 0,86, CLIP'te 0,77'dir.
 
 **E3 sonuçları.** Yalnızca vektör araması (Yol B) mAP 69,1'dir. Yol A tek başına zayıftır (fotoğraf başına 4,6 etiket, etiket kesinliği %64,0, mAP 35,9); Hibrit (Yol A ağırlığı 0,5) mAP 68,2 ile Yol B'ye denktir. CLIP'te ise Hibrit Yol B'yi geçmişti (36,9'a karşı 36,3). Benzerlik eşiği 0,075 seçilmiştir: kesinlik %69,9, duyarlılık %53,3; aranan nesne galeride yokken 1.000 fotoğrafta medyan 1 yanlış sonuç döner. "Daha az benzeyenleri göster" seçeneği eşiği 0,05'e indirir (kesinlik %37,7, duyarlılık %75,0). Eşik aynı 75 istemde seçilmiş, bağımsız bir sette sınanmamıştır.
 
-**E1 sonuçları.** Uygulamadaki metin modeli, 7 Türkçe istemde PC'deki fp32 modelle aynı belirteçleri ve en az 0,9999 kosinüs benzerliğini vermiştir.
+**Cihaz deneyleri (E5–E7).** Ölçümler Honor 400 (Qualcomm SM7550, 8 çekirdek, Android 16, sistemin bildirdiği 7.398 MB RAM) üzerinde, uygulama sürümü 0.5 ile yapılmıştır (Tablo 5). Galeride 1.824 fotoğraf indekslidir; sorgu ölçümleri seçili albümlerdeki 400 fotoğraf üzerinde, her yol için 300 sorguyla yapılmıştır. Ölçeklenme satırı yalnızca benzerlik + top-K adımını 1.000–50.000 sentetik vektörde ölçer; uçtan uca sorgu süresi için buna metin kodlaması eklenir. İndeksleme değerleri 233 fotoğraflık bir artımlı tura aittir. Tur 62 saniye sürdüğünden pil göstergesi değişmemiştir (%58); bu, 1.000 fotoğraf başına pil tüketiminin ölçüldüğü anlamına gelmez. İndeksleme sırasındaki tepe bellek ölçülmemiştir.
 
-**Cihaz deneyleri (E5–E7).** Honor 400 ölçümleri henüz alınmamıştır. Uygulama Android 15 x86_64 emülatöründe (PC işlemcisi, 4 çekirdek, 300 COCO fotoğrafı) çalıştırılmıştır; bu süreler **telefon performansı değildir**, yalnızca uygulamanın çalıştığını ve adımların göreli payını gösterir (Tablo 5).
+Table: **Tablo 5.** Honor 400 ölçümleri (sürüm 0.5)
 
-Table: **Tablo 5.** Cihaz ölçümleri
+| Ölçüm | Değer |
+|---|---|
+| Yol A sorgu p50 / p95 / p99 | 2,8 / 5,8 / 8,1 ms |
+| Yol B sorgu p50 / p95 (sıcak); metin kodlama medyanı | 62,0 / 75,6 ms; 61,3 ms |
+| Yol B ilk sorgu (model açılışı dahil) | 632 ms |
+| Hibrit sorgu p50 / p95 | 66,2 / 76,8 ms |
+| Benzerlik + top-K, 1.000 / 10.000 / 50.000 vektör (p50) | 1,0 / 9,0 / 44,2 ms |
+| İndeksleme hızı; görüntü kodlama ortalaması | 3,8 fotoğraf/s; 251 ms/fotoğraf |
+| İndeks boyutu | 2.803.200 B / 1.824 fotoğraf ≈ 1.536 B (768 × fp16) |
+| PSS bellek: metin modeli yokken / yüklüyken | 286 / 459 MB |
+| Sorgularda görüntü modeli açılışı / çağrısı (900 sorgu) | 0 / 0 |
+| Uygulamadaki metin modeli ile PC fp32 (7 istem) | Belirteçler aynı, kosinüs ≥ 0,99995 |
 
-| Ölçüm | Emülatör (x86_64) | Honor 400 |
-|---|---|---|
-| İndeks boyutu | 1.536 B/fotoğraf (768 × fp16) | aynı |
-| Yol A sorgu p50 / p95 | 0,65 / 1,44 ms | bekleniyor |
-| Yol B sorgu p50 / p95 (sıcak) | 19,8 / 22,6 ms (metin kodlama 19,5 ms) | bekleniyor |
-| Hibrit sorgu p50 / p95 | 20,5 / 51,3 ms | bekleniyor |
-| Benzerlik, 10.000 / 50.000 vektör (p50) | 3,8 / 20,1 ms | bekleniyor |
-| İndeksleme hızı | 11,5 fotoğraf/s | bekleniyor |
-| PSS: model yok / metin modeli yüklü | 108 / 311 MB | bekleniyor |
-
-**Hipotezler.** H1 (10 bin fotoğrafta sıcak p95: Yol B <200 ms, Yol A <50 ms): Honor 400 ölçümü bekleniyor. H2 (≤1,5 KB/fotoğraf): karşılandı (1.536 B). H3 (nicemleme kaybı R@10'da <2 puan): blok nicemlemeyle karşılandı (−0,2), dinamik int8 ile karşılanmadı. H4 (TR/EN ≥0,85): SigLIP 2 ile karşılandı (0,86). H5 (çok dilli kodlayıcı ≈ çeviri sonrası CLIP): çeviri kolu kurulmadığından sınanmadı. H6 (Hibrit > tekil yollar): SigLIP 2'de desteklenmedi.
+**Hipotezler.** H1 (10 bin fotoğrafta sıcak p95: Yol B <200 ms, Yol A <50 ms): Yol B için karşılanıyor; ayrı ölçülen iki adımdan tahminle metin kodlama p95 (~76 ms) + 10 bin vektörde benzerlik p95 (9,5 ms) ≈ 85 ms. Yol A yalnızca 400 fotoğrafta ölçülmüştür (p95 5,8 ms); 10 bin fotoğrafta doğrudan ölçülmemiştir. H2 (≤1,5 KB/fotoğraf): 1,5 KiB (1.536 B) olarak karşılandı; 1,5 KB = 1.500 B okunursa 36 B aşılır. H3 (nicemleme kaybı R@10'da <2 puan): blok nicemlemeyle karşılandı (−0,2), dinamik int8 ile karşılanmadı. H4 (TR/EN ≥0,85): SigLIP 2 ile karşılandı (0,86). H5 (çok dilli kodlayıcı ≈ çeviri sonrası CLIP): çeviri kolu kurulmadığından sınanmadı. H6 (Hibrit > tekil yollar): SigLIP 2'de desteklenmedi.
 
 ## 1.2. Yazılım Çözümü
 
@@ -136,11 +137,11 @@ Birincil aktör *Kullanıcı*dır; *WorkManager* (zaman aktörü) ve *MediaStore
 
 **Ölçüt (a): önceden analiz edilmiş, Türkçe istemle eşleşen indeks.** Her fotoğraf indeksleme zamanında bir kez analiz edilir ve indekste iki temsil oluşturulur: (i) Türkçe istemlerin doğrudan kodlandığı ortak uzayda 768 boyutlu bir vektör; (ii) vektörün 420 Türkçe kavram vektörüyle çarpılmasıyla (`v_i · Cᵀ`, eşik 0,07, en fazla 8) üretilen **Türkçe etiketler**, Room FTS tablosunda. İndeks Türkçe istemle iki yoldan eşleşir: etiketler üzerinden kelime düzeyinde (Yol A) ve vektörler üzerinden anlam düzeyinde (Yol B). İndeksleme artımlıdır; yalnızca yeni ya da değişen fotoğraflar kodlanır.
 
-**Ölçüt (b): aramada ML Kit gibi araçların dinamik kullanılmaması.** Sorgu sırasında hiçbir fotoğraf bir görüntü modelinden ya da ML Kit'ten geçirilmez. Yol A'da hiç model çalışmaz: istem normalize edilir, sözlükle eşlenir ve FTS sorgusu yapılır; emülatör ölçümünde Yol A sorgularından sonra metin modeli belleğe hiç yüklenmemiştir. Yol B'de çalışan tek model, istemi vektöre çeviren metin kodlayıcıdır. Bu ölçütle çelişmez, çünkü (1) fotoğrafları değil yalnızca istemi işler ve maliyeti galerinin boyutundan bağımsız olarak sorgu başına tek çağrıdır; (2) ML Kit gibi harici ya da dinamik indirilen bir servis değil, uygulamaya gömülü sabit bir modeldir; (3) isteğe bağlıdır: kullanıcı ölçütün en katı yorumu için **Yol A** modunu seçebilir. ML Kit sorguda kullanılmaz, çünkü kapalı kümesi (~400 İngilizce etiket) bileşik istemleri ifade edemez, Türkçe istemi bu etiketlerle eşlemek bir çeviri modeli gerektirir ve etiketler sorguda üretilirse her sorgu N fotoğrafın analizini gerektirir.
+**Ölçüt (b): aramada ML Kit gibi araçların dinamik kullanılmaması.** Sorgu sırasında hiçbir fotoğraf bir görüntü modelinden ya da ML Kit'ten geçirilmez. Yol A'da hiç model çalışmaz: istem normalize edilir, sözlükle eşlenir ve FTS sorgusu yapılır; Honor 400 ölçümünde Yol A sorgularından sonra metin modeli belleğe hiç yüklenmemiştir. Yol B'de çalışan tek model, istemi vektöre çeviren metin kodlayıcıdır. Bu ölçütle çelişmez, çünkü (1) fotoğrafları değil yalnızca istemi işler ve maliyeti galerinin boyutundan bağımsız olarak sorgu başına tek çağrıdır; (2) ML Kit gibi harici ya da dinamik indirilen bir servis değil, uygulamaya gömülü sabit bir modeldir; (3) isteğe bağlıdır: kullanıcı ölçütün en katı yorumu için **Yol A** modunu seçebilir. ML Kit sorguda kullanılmaz, çünkü kapalı kümesi (~400 İngilizce etiket) bileşik istemleri ifade edemez, Türkçe istemi bu etiketlerle eşlemek bir çeviri modeli gerektirir ve etiketler sorguda üretilirse her sorgu N fotoğrafın analizini gerektirir.
 
-**Karmaşıklık.** N fotoğraf sayısı, d = 768 olmak üzere SigLIP 2 base/16 görüntü kodlaması 224 piksellik girişte yaklaşık 17 GMAC tutar (ViT-B/16 değeri [30]) ve indekslemede bir kez, O(N) olarak ödenir. Zero-shot etiketleme 420 kavram için görüntü başına 0,32 M MAC'tir (kodlamanın ~%0,002'si). Sorguda Yol A, O(log N + m) bir FTS aramasıdır; Yol B tek metin kodlaması + O(N·d) nokta çarpımıdır: N = 10 bin için 7,7 M MAC, yani tek bir görüntü kodlamasının ~%0,05'i. Görüntü analizini sorguda yapan bir tasarımda gecikme ≈ N·t olur (t: fotoğraf başına kodlama süresi); emülatörde bile t ≈ 81 ms ile 10 bin fotoğraf ~14 dakika sürerdi.
+**Karmaşıklık.** N fotoğraf sayısı, d = 768 olmak üzere SigLIP 2 base/16 görüntü kodlaması 224 piksellik girişte yaklaşık 17 GMAC tutar (ViT-B/16 değeri [30]) ve indekslemede bir kez, O(N) olarak ödenir. Zero-shot etiketleme 420 kavram için görüntü başına 0,32 M MAC'tir (kodlamanın ~%0,002'si). Sorguda Yol A, O(log N + m) bir FTS aramasıdır; Yol B tek metin kodlaması + O(N·d) nokta çarpımıdır: N = 10 bin için 7,7 M MAC, yani tek bir görüntü kodlamasının ~%0,05'i. Görüntü analizini sorguda yapan bir tasarımda gecikme ≈ N·t olur (t: fotoğraf başına kodlama süresi). Honor 400'de t ≈ 251 ms ölçülmüştür; böyle bir tasarımda 10 bin fotoğraflık tek bir sorgu ~42 dakika sürerdi. Önerilen tasarımda aynı maliyet indekslemede bir kez ödenir ve sorgu p95 süresi ~76 ms'dir.
 
-**Çalışma zamanı kanıtı (E7).** Ölçüt (b) yalnızca tasarımla iddia edilmemiş, ölçülmüştür. `ImageEncoder` her açılışta ve her çağrıda sayaç artırır; ölçüm ekranı tüm sorgu ölçümlerinden önce ve sonra bu sayaçları okur. Ayrıca sorgu adımları `Trace.beginSection` ile işaretlenmiştir. Emülatörde Perfetto [31] izinde 5 yeni fotoğraf indekslenirken 5 görüntü kodlaması, ardından 2 sorguda 0 görüntü ve 2 metin kodlaması görülmüş; 900 ölçüm sorgusunda görüntü modeli açılışı ve çağrısı 0'dır. Bu kanıt emülatörden alınmıştır; Honor 400'de aynı sayaç ölçümü yapılacaktır (telefon bilgisayara bağlanamadığından iz yerine sayaç kullanılır).
+**Çalışma zamanı kanıtı (E7).** Ölçüt (b) yalnızca tasarımla iddia edilmemiş, ölçülmüştür. `ImageEncoder` her açılışta ve her çağrıda bir sayaç artırır; ölçüm ekranı tüm sorgu ölçümlerinden önce ve sonra bu sayaçları okur. Honor 400'de 900 sorguda (her yoldan 300) görüntü modeli **0 kez açılmış, 0 kez çağrılmıştır**; Yol A sorgularından sonra metin modeli de belleğe yüklenmemiştir. Telefon bilgisayara bağlanamadığından iz kaydı telefonda alınamamıştır; sorgu adımları `Trace.beginSection` ile işaretlidir ve emülatörde alınan Perfetto [31] izinde 5 fotoğraf indekslenirken 5 görüntü kodlaması, ardından 2 sorguda 0 görüntü ve 2 metin kodlaması görülmüştür.
 
 Table: **Tablo 6.** PicQuery [4] ile karşılaştırma
 
@@ -171,7 +172,8 @@ Table: **Tablo 7.** Kilometre taşları
 | K1 | 22.12.2026 | MVP: indeksleme, Yol A/B/Hibrit, emülatörde çalışma (0.1–0.3) | Tamamlandı |
 | K2 | 22.12.2026 | Model karşılaştırması, SigLIP 2'ye geçiş, eşik ve füzyon (E1–E3) | Tamamlandı |
 | K3 | 22.12.2026 | Albüm seçimi, yeni arayüz, benzer fotoğraf (0.4–0.5); telefonda deneme | Tamamlandı |
-| K4 | 26.12.2026 | Honor 400 ölçümleri (E5–E7), morfoloji deneyi (E4) | Bekliyor |
+| K4 | 22.12.2026 | Honor 400 ölçümleri (E5–E7) | Tamamlandı |
+| K4' | 26.12.2026 | Morfoloji deneyi (E4) | Planlandı |
 | K5 | 28.12.2026 | Kaynak kodların GitHub'a yüklenmesi, README, demo | Planlandı |
 | K6 | ~29.12.2026 | Proje savunması | Planlandı |
 

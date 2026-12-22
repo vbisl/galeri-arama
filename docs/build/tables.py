@@ -12,7 +12,7 @@ for t in d.tables:
         for i, c in enumerate(row.cells):
             words = c.text.split()
             mx[i] = max(mx[i], min(len(c.text), 45), max([len(w) for w in words] or [1]) + 2)
-    w = [max(7, m+3) for m in mx]
+    w = [max(9, m+5) for m in mx]
     hdr=[c.text.strip() for c in t.rows[0].cells]
     w = [21 if h=='Tarih' else x for h,x in zip(hdr,w)]
     s = sum(w); widths = [TOTAL * x / s for x in w]
