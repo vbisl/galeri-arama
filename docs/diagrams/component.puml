@@ -1,51 +1,64 @@
 @startuml
-package "UI (Compose)" {
+left to right direction
+skinparam componentStyle uml2
+skinparam defaultFontSize 12
+
+package "UI  <<Jetpack Compose>>" {
   [SearchScreen]
   [ResultsGrid]
+  [IndexStatusScreen]
 }
-package "Sunum" {
-  [SearchViewModel]
-  [IndexStatusViewModel]
+package "Sunum  <<AndroidX ViewModel + Kotlin Flow>>" {
+  [SearchViewModel] as VM
+  [IndexStatusViewModel] as ISVM
 }
-package "Sorgu Alt Sistemi" {
-  [TurkishQueryNormalizer]
-  [ConceptMatcher\n(Yol A)] as CM
-  [TextEncoder\n(ONNX, Yol B)] as TE
-  [VectorSearcher]
-  [ResultFusion]
+package "Sorgu Alt Sistemi  <<Kotlin, coroutines>>" {
+  [TurkishQueryNormalizer] as QN
+  [ConceptMatcher\n(Yol A, model yok)] as CM
+  [TextEncoder\n(Yol B) <<ONNX Runtime>>] as TE
+  [WordPieceTokenizer] as TOK
+  [VectorSearcher\n(kosinüs + top-K)] as VSr
+  [MetadataFilter\n(tarih/albüm)] as MF
+  [ResultFusion\n(RRF / α)] as RF
 }
-package "İndeksleme Alt Sistemi" {
-  [IndexingWorker\n(WorkManager)] as IW
-  [MediaScanner]
-  [ImagePreprocessor]
-  [ImageEncoder\n(ONNX CLIP ViT-B/32)] as IE
-  [ZeroShotTagger]
+package "İndeksleme Alt Sistemi  <<WorkManager>>" {
+  [IndexingWorker] as IW
+  [MediaScanner] as MSc
+  [ImagePreprocessor] as PP
+  [ImageEncoder\nCLIP ViT-B/32 <<ONNX Runtime>>] as IE #FFD7D7
+  [ZeroShotTagger] as ZT
 }
 package "Veri" {
-  database "Room\n(photos, tags_fts)" as DB
+  database "Room + FTS4\n(photos, tags_fts)" as DB
   [VectorStore\n(mmap fp16)] as VS
-  artifact "assets:\nmodeller, concept_emb.bin" as A
+  artifact "assets: ONNX modeller,\nvocab, concept_emb.bin" as A
 }
-node "Android MediaStore" as MS
+node "Android MediaStore API" as MS
 
-[SearchScreen] --> [SearchViewModel]
-[SearchViewModel] --> [TurkishQueryNormalizer]
-[TurkishQueryNormalizer] --> CM
-[TurkishQueryNormalizer] --> TE
+[SearchScreen] --> VM
+VM --> [ResultsGrid]
+[IndexStatusScreen] --> ISVM
+VM --> QN
+VM --> CM
+VM --> TE
+VM --> VSr
+VM --> MF
+VM --> RF
+TE --> TOK
 CM --> DB
-TE --> [VectorSearcher]
-[VectorSearcher] --> VS
-CM --> [ResultFusion]
-[VectorSearcher] --> [ResultFusion]
-[ResultFusion] --> [ResultsGrid]
+MF --> DB
+VSr --> VS
+TE ..> A
+ISVM --> IW
 
-IW --> [MediaScanner]
-[MediaScanner] --> MS
-IW --> [ImagePreprocessor]
-[ImagePreprocessor] --> IE
-IE --> VS
-IE --> [ZeroShotTagger]
-[ZeroShotTagger] --> A
-[ZeroShotTagger] --> DB
-[IndexStatusViewModel] --> IW
+IW --> MSc
+MSc --> MS
+IW --> PP
+IW --> IE
+IW --> ZT
+VS <-- IW
+IE ..> A
+ZT ..> A
+ZT --> DB
+
 @enduml
