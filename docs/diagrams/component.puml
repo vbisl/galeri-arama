@@ -3,62 +3,69 @@ left to right direction
 skinparam componentStyle uml2
 skinparam defaultFontSize 12
 
-package "UI  <<Jetpack Compose>>" {
+package "UI  <<Jetpack Compose, Material 3>>" {
   [SearchScreen]
-  [ResultsGrid]
-  [IndexStatusScreen]
+  [PhotoViewer]
+  [AlbumDialog]
+  [MeasureScreen]
 }
 package "Sunum  <<AndroidX ViewModel + Kotlin Flow>>" {
-  [SearchViewModel] as VM
-  [IndexStatusViewModel] as ISVM
+  [MainViewModel] as VM
 }
-package "Sorgu Alt Sistemi  <<Kotlin, coroutines>>" {
+package "Sorgu Alt Sistemi  <<Kotlin coroutines>>" {
+  [SearchEngine\n(Hibrit / Yol A / Yol B,\nbenzer fotoğraf)] as SE
   [TurkishQueryNormalizer] as QN
-  [ConceptMatcher\n(Yol A, model yok)] as CM
-  [TextEncoder\n(Yol B) <<ONNX Runtime>>] as TE
-  [WordPieceTokenizer] as TOK
+  [ConceptLexicon\n(Yol A, model yok)] as CL
+  [TextEncoder\nSigLIP 2 metin <<ONNX Runtime>>] as TE
+  [BpeTokenizer] as TOK
   [VectorSearcher\n(kosinüs + top-K)] as VSr
-  [MetadataFilter\n(tarih/albüm)] as MF
-  [ResultFusion\n(RRF / α)] as RF
+  [ResultFusion\n(ağırlıklı RRF)] as RF
 }
-package "İndeksleme Alt Sistemi  <<WorkManager>>" {
+package "İndeksleme Alt Sistemi  <<WorkManager, ön plan servisi>>" {
   [IndexingWorker] as IW
-  [MediaScanner] as MSc
-  [ImagePreprocessor] as PP
-  [ImageEncoder\nCLIP ViT-B/32 <<ONNX Runtime>>] as IE #FFD7D7
+  [MediaScanner\n(albümler)] as MSc
+  [ImagePreprocessor\n+ Resizer] as PP
+  [ImageEncoder\nSigLIP 2 görüntü <<ONNX Runtime>>] as IE #FFD7D7
   [ZeroShotTagger] as ZT
+}
+package "Ölçüm" {
+  [Benchmark] as BM
 }
 package "Veri" {
   database "Room + FTS4\n(photos, tags_fts)" as DB
-  [VectorStore\n(mmap fp16)] as VS
-  artifact "assets: ONNX modeller,\nvocab, concept_emb.bin" as A
+  [VectorStore\n(fp16 dosya, mmap)] as VS
+  artifact "assets: ONNX modeller,\nvocab, concepts.tsv,\nconcept_emb.bin" as A
+  [SharedPreferences\n(albüm, modelVersion,\nölçüm)] as SP
 }
 node "Android MediaStore API" as MS
 
 [SearchScreen] --> VM
-VM --> [ResultsGrid]
-[IndexStatusScreen] --> ISVM
-VM --> QN
-VM --> CM
-VM --> TE
-VM --> VSr
-VM --> MF
-VM --> RF
+[PhotoViewer] --> VM
+[AlbumDialog] --> VM
+[MeasureScreen] --> BM
+VM --> SE
+VM --> IW
+SE --> QN
+SE --> CL
+SE --> TE
+SE --> VSr
+SE --> RF
+SE --> DB
 TE --> TOK
-CM --> DB
-MF --> DB
-VSr --> VS
 TE ..> A
-ISVM --> IW
+CL ..> A
+VSr --> VS
+BM --> SE
+BM ..> IE : yalnızca sayaç okur (E7)
 
 IW --> MSc
 MSc --> MS
 IW --> PP
 IW --> IE
 IW --> ZT
-VS <-- IW
+IW --> VS
+IW --> DB
+IW --> SP
 IE ..> A
 ZT ..> A
-ZT --> DB
-
 @enduml

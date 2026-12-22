@@ -1,39 +1,44 @@
 @startuml
 left to right direction
+skinparam defaultFontSize 12
 actor "Kullanıcı" as Kullanici
 actor "MediaStore" as MS <<sistem>>
-actor "Zamanlayıcı\n(WorkManager)" as WM <<zaman>>
-rectangle "Türkçe Galeri Arama" {
+actor "WorkManager" as WM <<zaman>>
+rectangle "Türkçe Galeri Arama (sürüm 0.5)" {
   usecase "Medya izni ver" as UC1
-  package "İndeksleme (çevrimdışı)" {
-    usecase "Galeriyi indeksle" as UC2
-    usecase "Değişiklikleri eşitle" as UC3
-    usecase "Görüntüyü vektörle" as V
+  usecase "Albüm seç" as ALB
+  package "İndeksleme (arka plan)" {
+    usecase "Galeriyi indeksle\n(artımlı)" as UC2
+    usecase "Görüntüyü vektörle\n(SigLIP 2)" as V
     usecase "Türkçe etiket ata" as T
   }
-  package "Arama (sorgu zamanı)" {
+  package "Arama (sorgu zamanı, görüntü modeli yok)" {
     usecase "Türkçe istemle ara" as UC4
     usecase "İstemi normalize et" as N
-    usecase "Benzerliğe göre sırala" as S
-    usecase "Sözlük dışı istemi kodla\n(Yol B)" as B
-    usecase "Tarih/albüm filtrele" as F
-    usecase "Sonucu görüntüle/paylaş" as UC5
-    usecase "Benzer fotoğraf bul" as UC6
+    usecase "Eşiğe göre sırala" as S
+    usecase "Arama yolunu seç\n(Hibrit / Yol A / Yol B)" as M
+    usecase "Daha az benzeyenleri göster" as L
+    usecase "Fotoğrafı görüntüle /\npaylaş / galeride aç" as UC5
+    usecase "Benzer fotoğrafları bul\n(kayıtlı vektör)" as UC6
   }
-  usecase "İndeksi yönet" as UC7
+  usecase "Ölçüm özetini al\n(test süreci)" as OL
+  usecase "İndeksi temizle" as UC7
 }
 Kullanici --> UC1
+Kullanici --> ALB
 Kullanici --> UC4
 Kullanici --> UC6
+Kullanici --> OL
 Kullanici --> UC7
 WM --> UC2
-MS --> UC3
+MS --> UC2
+ALB ..> UC2 : <<include>>
 UC2 ..> V : <<include>>
 UC2 ..> T : <<include>>
-UC3 ..> V : <<include>>
 UC4 ..> N : <<include>>
 UC4 ..> S : <<include>>
-B ..> UC4 : <<extend>>
-F ..> UC4 : <<extend>>
+M ..> UC4 : <<extend>>
+L ..> UC4 : <<extend>>
 UC5 ..> UC4 : <<extend>>
+UC6 ..> UC5 : <<extend>>
 @enduml

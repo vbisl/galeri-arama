@@ -14,13 +14,22 @@ Rapor resmi şablona (Proje_Mobil_26.pdf) göre yeniden düzenlendi.
 - Sequence diyagramı yer darlığından rapora konmadı (`docs/diagrams/sequence_uc_zaman.puml` duruyor).
 - Takvim: savunma (tahmini 29.12.2026) hedefli K0–K5.
 
+## 0.5 bulgularıyla güncelleme (22 Aralık 2026, gece)
+
+- Kaynak: `docs/bulgular.md`, `ml/results/*.json`, `android/` (0.5).
+- Model SigLIP 2 base/16-224 (8 bit blok nicemleme) olarak değiştirildi; Tablo 1, model seçimi, karmaşıklık (d = 768, ~17 GMAC), PicQuery tablosu ve çizenekler buna göre.
+- Yapılan / planlanan deneyler Tablo 3'te ayrıldı. E1–E3 ölçüldü (PC). E5–E7 yalnızca emülatörde; emülatör süreleri telefon performansı olarak yazılmadı.
+- E7 kanıtı: görüntü modeli açılış/çağrı sayaçları + emülatörde Perfetto izi.
+- Use-case ve bileşen çizenekleri koddaki 0.5 hâline getirildi (albüm seçimi, arama yolu seçimi, eşik gevşetme, benzer fotoğraf, ölçüm ekranı). Tarih filtresi kodda olmadığı için çıkarıldı.
+- CLIP XM3600 TR R@10: fp32 53,8, int8 (uygulama 0.1) 49,9. İki değer de doğru, farklı model sürümlerine ait.
+- Uzunluk: gövde 10 sayfa (sınırda). Honor 400 değerleri Tablo 5'teki "bekleniyor" hücrelerine yazılacak; sayfa sayısı değişmemeli.
+
 ## Eksik kalan noktalar
 
-1. ~~Kapak~~ dolduruldu (22.12): 413152 – Ahmed Akif Koç, kahmedakif@gmail.com.
-2. **Deney bulguları:** yalnızca E1 var. E2–E7 sonuçları telefon testlerinden sonra 1.1.3 ve 2.1'e eklenecek; raporda ölçülmemiş hiçbir değer sonuç olarak yazılmadı (hipotez ve varsayım olarak işaretli).
-3. **Honor 400 donanım bilgisi** (SoC, RAM) raporda yok.
-4. Final teslimi yok (vize yerine geçiyor); kodlar savunmaya kadar GitHub'a yüklenecek. Savunma tahmini 29.12.2026, kesinleşince takvim güncellenmeli.
-5. **Uygulamada karşılanması gereken taahhütler:** "katı mod" (yalnızca Yol A), Perfetto dilimleri (`normalize`, `textEncode`, `similarity`, `topK`, `fusion`), `modelVersion` alanı.
-6. **TasvirEt lisansı** doğrulanmadı.
-7. **Kaynakça:** TasvirEt, Türkçe COCO (2), MobileCLIP2, NNAPI, timm künyeleri web'den doğrulandı; diğerleri bilinen künyelerden yazıldı.
-8. Word'de metin değiştirilirse İçindekiler'e sağ tıklayıp "Alanı Güncelleştir" seçilmeli.
+1. **Honor 400 ölçümleri** (Tablo 5, H1, E5–E7 durumları, takvim K4) ve SoC/RAM bilgisi. Rapor bunlar gelince son hâline gelecek.
+2. **E4 (morfoloji)** yapılmadı; planlandı olarak duruyor.
+3. **H5** (çeviri sonrası CLIP ile kıyas) sınanmadı.
+4. Eşik (0,075) aynı 75 istemde seçildi, bağımsız sette sınanmadı (raporda belirtildi).
+5. Savunma tarihi kesinleşince Tablo 7 güncellenmeli.
+6. Sequence diyagramı (`docs/diagrams/sequence_uc_zaman.puml`) hâlâ CLIP adlarını taşıyor; rapora konmadığı için güncellenmedi.
+7. Word'de metin değiştirilirse İçindekiler'e sağ tıklayıp "Alanı Güncelleştir" seçilmeli.

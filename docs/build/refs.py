@@ -32,6 +32,8 @@ REFS = {
 "karpathy": 'A. Karpathy, L. Fei-Fei, "Deep Visual-Semantic Alignments for Generating Image Descriptions," *Proc. CVPR*, pp. 3128–3137, 2015.',
 "places": 'B. Zhou, A. Lapedriza, A. Khosla, A. Oliva, A. Torralba, "Places: A 10 Million Image Database for Scene Recognition," *IEEE TPAMI*, c. 40, s. 6, pp. 1452–1464, 2018.',
 "ndcg": 'K. Järvelin, J. Kekäläinen, "Cumulated Gain-Based Evaluation of IR Techniques," *ACM TOIS*, c. 20, s. 4, pp. 422–446, 2002.',
+"timmb16": 'PyTorch Image Models (timm), "vit_base_patch16_224" model kartı: 86,6 M parametre, 16,9 GMAC, 224×224. https://huggingface.co/timm/vit_base_patch16_224.augreg2_in21k_ft_in1k (erişim: 22.12.2026).',
+"siglip2hf": 'Google, "google/siglip2-base-patch16-224" model kartı, Hugging Face. https://huggingface.co/google/siglip2-base-patch16-224 (erişim: 22.12.2026).',
 "timm": 'PyTorch Image Models (timm), "vit_base_patch32_clip_224.openai" model kartı. https://huggingface.co/timm/vit_base_patch32_clip_224.openai_ft_in1k (erişim: 21.12.2026).',
 "workmanager": 'Android Developers, "WorkManager." https://developer.android.com/topic/libraries/architecture/workmanager (erişim: 22.12.2026).',
 "room": 'Android Developers, "Room" ve SQLite FTS4. https://developer.android.com/training/data-storage/room (erişim: 22.12.2026).',
