@@ -41,8 +41,8 @@ cover = ''.join([
     para('FOTOĞRAF ARAMA', 16, True, after=150),
     para('MOBİL PROGRAMLAMA DERSİ DÖNEM PROJESİ', 14, True, after=0),
     para('ÖN RAPORU', 14, True, after=150),
-    para('[ÖĞRENCİ NUMARASI] – Akif [SOYADI]', 12, True, after=6),
-    para('[E-POSTA ADRESİ]', 12, False, after=0, pagebreak=True),
+    para('413152 – AHMED AKİF KOÇ', 12, True, after=6),
+    para('kahmedakif@gmail.com', 12, False, after=0, pagebreak=True),
 ])
 toc = ('<w:p><w:pPr><w:spacing w:after="240"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="28"/></w:rPr><w:t>İçindekiler</w:t></w:r></w:p>'
        '<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>İçindekiler tablosunu güncelleyin.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'

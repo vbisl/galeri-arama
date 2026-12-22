@@ -16,7 +16,7 @@ Rapor resmi şablona (Proje_Mobil_26.pdf) göre yeniden düzenlendi.
 
 ## Eksik kalan noktalar
 
-1. **Kapak:** öğrenci numarası, soyad ve e-posta yer tutucu (`[ÖĞRENCİ NUMARASI] – Akif [SOYADI]`, `[E-POSTA ADRESİ]`).
+1. ~~Kapak~~ dolduruldu (22.12): 413152 – Ahmed Akif Koç, kahmedakif@gmail.com.
 2. **Deney bulguları:** yalnızca E1 var. E2–E7 sonuçları telefon testlerinden sonra 1.1.3 ve 2.1'e eklenecek; raporda ölçülmemiş hiçbir değer sonuç olarak yazılmadı (hipotez ve varsayım olarak işaretli).
 3. **Honor 400 donanım bilgisi** (SoC, RAM) raporda yok.
 4. **Final teslim tarihi** doğrulanmalı; takvim buna göre kaydırılmalı.
