@@ -1,0 +1,25 @@
+{
+  "n_images": 36,
+  "fp32": {
+    "ms_pc": 21.2,
+    "size_mb": 335.3
+  },
+  "int8": {
+    "min_cos": 0.9441,
+    "mean_cos": 0.9671,
+    "ms_pc": 15.7,
+    "size_mb": 84.5
+  },
+  "int8_matmul": {
+    "min_cos": 0.9754,
+    "mean_cos": 0.9901,
+    "ms_pc": 7.3,
+    "size_mb": 91.4
+  },
+  "int8_matmul_pc": {
+    "min_cos": 0.9888,
+    "mean_cos": 0.9937,
+    "ms_pc": 7.4,
+    "size_mb": 91.8
+  }
+}

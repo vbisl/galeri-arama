@@ -1,0 +1,421 @@
+# Türkçe kavram sözlüğü (Yol A). Biçim: ad | eş anlamlılar (virgüllü) | modele verilecek açıklama (isteğe bağlı)
+kedi | yavru kedi
+köpek | it, yavru köpek
+kuş | serçe
+martı
+güvercin
+papağan
+tavuk | horoz, civciv
+ördek
+at | tay | at hayvanı
+inek | boğa, dana, buzağı, sığır
+koyun | kuzu
+keçi | oğlak
+balık | | yüzen balık
+tavşan
+kaplumbağa
+yılan
+kelebek
+arı
+böcek | uğur böceği
+örümcek
+aslan
+kaplan
+fil
+zürafa
+zebra
+ayı
+maymun
+deve
+yunus | | denizde yunus balığı
+akvaryum
+hayvanat bahçesi
+insan | kişi, kimse
+kadın | hanım, bayan
+erkek | adam, bay | erkek, adam
+çocuk
+bebek
+yaşlı | dede, nine, babaanne, anneanne | yaşlı insan
+aile
+arkadaşlar | arkadaş, dost
+kalabalık | topluluk, insanlar
+grup fotoğrafı | toplu fotoğraf
+selfie | özçekim, öz çekim
+portre | vesikalık | insan yüzü portresi
+bıyık
+sakal | sakallı
+gözlük | gözlüklü
+güneş gözlüğü
+şapka | şapkalı, bere, kep
+gülümseme | gülen, gülümseyen, gülmek | gülümseyen insan
+öpüşme | öpüşen
+sarılma | sarılan, kucaklaşma
+asker | üniforma
+polis
+doktor | hemşire
+öğretmen
+aşçı | şef
+sporcu
+gelin | gelinlik
+damat | damatlık
+düğün | nikah
+nişan | | nişan töreni
+kına gecesi
+doğum günü
+doğum günü pastası
+mum
+balon | balonlar
+parti | kutlama
+hediye | hediye paketi
+yılbaşı ağacı | çam ağacı süsü, noel ağacı
+yılbaşı | noel, yeni yıl
+havai fişek
+mezuniyet | cübbe, kep töreni
+diploma | sertifika
+konser | | konser sahnesi
+sahne | | tiyatro sahnesi
+dans | dans eden, halay
+müzik aleti | enstrüman
+gitar | bağlama, saz
+piyano
+keman
+davul
+mikrofon
+deniz | okyanus
+sahil | plaj, kumsal
+kum
+dalga
+ada
+göl
+nehir | ırmak, dere, çay kenarı
+şelale
+havuz | yüzme havuzu
+yüzme | yüzen
+dağ | dağlar, zirve
+tepe | | yeşil tepe manzarası
+vadi | kanyon
+mağara
+çöl
+orman | ormanlık
+ağaç | ağaçlar
+palmiye
+çiçek | çiçekler
+gül | | kırmızı gül çiçeği
+lale
+papatya
+ayçiçeği
+saksı | saksı bitkisi, ev bitkisi
+bitki
+yaprak
+çimen | çim, çayır
+bahçe
+park | | yeşil park alanı
+tarla | buğday tarlası
+üzüm bağı
+çiftlik
+köy
+manzara | doğa manzarası
+gökyüzü | gök
+bulut | bulutlu, bulutlar
+güneş | güneşli
+gün batımı | günbatımı
+gün doğumu | gündoğumu
+ay | dolunay, hilal | gökyüzünde ay
+yıldız | yıldızlar | gece gökyüzünde yıldızlar
+gökkuşağı
+yağmur | yağmurlu
+şemsiye
+kar | karlı
+kardan adam
+buz | buzlu, buzul
+sis | sisli
+şimşek | yıldırım
+fırtına
+ateş | alev, kamp ateşi
+duman
+gece | gece vakti
+sonbahar | güz
+ilkbahar | bahar
+kış
+yaz | | yaz tatili
+kamp | kamp alanı
+çadır
+piknik
+mangal | barbekü
+yürüyüş | doğa yürüyüşü, trekking
+tırmanış | dağcılık
+araba | otomobil, taksi, oto
+kamyon | tır
+otobüs | minibüs, dolmuş
+motosiklet | motor, motorsiklet
+bisiklet | bisikletli
+scooter | elektrikli scooter
+tren
+metro | metro istasyonu
+tramvay
+uçak
+havalimanı | havaalanı
+helikopter
+sıcak hava balonu | kapadokya balon
+gemi | feribot, vapur
+tekne | yat, kayık, sandal
+yelkenli
+liman | iskele, marina
+traktör
+ambulans
+trafik | trafik sıkışıklığı
+trafik ışığı
+trafik levhası | tabela, levha
+yol | otoyol, asfalt
+köprü
+tünel
+sokak | cadde
+meydan
+şehir | kent, şehir manzarası
+bina | apartman
+gökdelen | plaza
+ev
+kapı
+pencere | cam
+merdiven
+balkon | teras
+çatı
+kule
+kale | sur
+saray
+cami | minare
+kilise
+türbe | mezar, mezarlık
+heykel | anıt
+müze | sergi
+antik kent | harabe, ören yeri, antik tiyatro
+tablo | resim, yağlı boya | duvarda asılı tablo
+grafiti | duvar resmi
+çeşme | fıskiye
+inşaat | şantiye
+fabrika
+dükkan | mağaza
+market | süpermarket
+pazar | pazar yeri, çarşı | semt pazarı
+alışveriş | alışveriş merkezi, avm
+restoran | lokanta
+kafe | kahveci
+bar | | bar tezgahı ve içkiler
+otel | otel odası
+hastane
+okul
+üniversite | kampüs
+sınıf | derslik
+kütüphane
+laboratuvar | deney
+ofis | iş yeri, büro
+toplantı
+sunum | slayt
+yazı tahtası | tahta
+ders notu | not, defter notu | el yazısı ders notu
+el yazısı
+kitap | kitaplar
+defter
+kalem
+gazete | dergi
+harita
+belge | evrak, doküman
+fatura | fiş, makbuz | alışveriş fişi
+kimlik | ehliyet, pasaport | kimlik kartı
+bilet
+kart | banka kartı, kredi kartı
+para | banknot, madeni para
+ekran görüntüsü | ekran resmi, screenshot
+sohbet ekranı | mesajlaşma, mesaj
+karekod | qr kod, barkod
+kod ekranı | program kodu, yazılım kodu
+grafik | çizelge, diyagram
+çizim | eskiz, karikatür
+anime | çizgi film
+meme | caps, komik görsel | üzerinde yazı olan komik internet görseli
+poster | afiş
+logo
+bayrak
+türk bayrağı
+bilgisayar | masaüstü bilgisayar
+dizüstü bilgisayar | laptop, notebook
+klavye
+fare | mouse | bilgisayar faresi
+monitör | ekran
+telefon | cep telefonu
+tablet
+televizyon | tv
+kulaklık
+hoparlör
+fotoğraf makinesi | kamera
+saat | kol saati
+akıllı saat
+kablo | şarj aleti
+devre kartı | elektronik devre, anakart
+ekran kartı | bilgisayar parçası
+robot
+drone
+oyun konsolu | oyun kolu, playstation
+video oyunu | bilgisayar oyunu
+satranç
+tavla | okey
+iskambil | oyun kağıdı
+oyuncak
+oyuncak ayı | peluş
+lego
+bebek arabası
+oyun parkı | salıncak, kaydırak
+lunapark | dönme dolap
+sirk
+yemek | öğün
+kahvaltı | serpme kahvaltı
+sofra | yemek masası
+çorba
+et | biftek, bonfile | pişmiş et
+kebap | şiş
+döner
+lahmacun
+pide
+pizza
+hamburger | burger
+tost | sandviç
+patates kızartması
+makarna | spagetti
+pilav | pirinç
+köfte
+mantı
+börek
+dolma | sarma | yaprak sarma dolma
+salata
+sebze
+domates
+biber
+patates
+soğan
+salatalık
+meyve
+elma
+muz
+portakal | mandalina
+çilek
+karpuz
+üzüm
+kiraz
+limon
+avokado
+ekmek
+simit
+peynir
+zeytin
+yumurta | omlet, menemen
+bal
+suşi
+tatlı | | tabakta tatlı
+baklava
+künefe
+pasta | kek
+kurabiye
+çikolata
+dondurma
+kahve | türk kahvesi
+çay | | ince belli bardakta çay
+su | su şişesi | bir bardak su
+meyve suyu | kola, gazoz
+bira
+şarap
+kokteyl
+bardak | kupa
+tabak
+şişe
+çatal | bıçak, kaşık
+tencere | tava
+mutfak
+fırın | ocak
+buzdolabı
+çamaşır makinesi | bulaşık makinesi
+banyo | duş
+tuvalet | klozet
+lavabo | musluk
+ayna
+yatak | yatak odası
+yastık
+battaniye | yorgan
+oturma odası | salon
+koltuk | kanepe
+sandalye
+masa
+dolap | gardırop
+kitaplık | raf
+lamba | avize
+perde
+halı | kilim
+vazo
+şömine | soba
+anahtar
+çanta | sırt çantası
+bavul | valiz
+cüzdan
+kıyafet | giysi, elbise
+gömlek
+tişört
+ceket | mont, kaban
+takım elbise
+kravat
+pantolon | kot
+etek
+ayakkabı | spor ayakkabı
+bot | çizme
+eldiven
+atkı
+mayo | bikini
+yüzük
+kolye
+küpe
+dövme
+makyaj
+saç | saçlı | saç modeli
+tırnak | oje | ojeli tırnak
+el | | insan eli
+ayak
+diş | | dişler
+maske | maskeli
+ilaç | hap
+futbol | maç, futbol maçı
+futbol sahası | halı saha
+stadyum | stat
+basketbol
+voleybol
+tenis
+yüzücü
+koşu | koşan
+spor salonu | fitness, halter
+yoga | pilates
+kayak
+snowboard | kızak
+sörf
+dalış | dalgıç
+boks | güreş
+balık tutma | olta, balıkçı
+bilardo
+bowling
+kupa | madalya | ödül kupası
+top | | spor topu
+uyuyan | uyuma, uyku
+oturan | oturma
+ayakta duran
+yemek yiyen | yeme
+kitap okuyan | okuma
+telefonla konuşan
+araba süren | sürücü, direksiyon
+kırmızı | | kırmızı renk
+mavi | | mavi renk
+yeşil | | yeşil renk
+sarı | | sarı renk
+siyah | | siyah renk
+beyaz | | beyaz renk
+pembe | | pembe renk
+mor | | mor renk
+turuncu | | turuncu renk
+siyah beyaz | siyah beyaz fotoğraf
+bulanık | flu | bulanık fotoğraf
+karanlık

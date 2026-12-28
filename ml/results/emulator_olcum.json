@@ -1,0 +1,153 @@
+{
+  "cihaz": "unknown Android SDK built for x86_64",
+  "soc": "AOSP ranchu",
+  "android": "15",
+  "cekirdek": 4,
+  "ram_mb": 3920,
+  "apk_mb": 353.15863037109375,
+  "metin_modeli_mb": 179.52415466308594,
+  "goruntu_modeli_mb": 103.82380867004395,
+  "model_surumu": 2,
+  "tarih": "2026-12-22T22:04:03.505425",
+  "fotograf_sayisi": 300,
+  "indeks_bayt": 460800,
+  "son_indeksleme": {
+    "fotograf": 300,
+    "cozulemeyen": 0,
+    "silinen": 0,
+    "sure_s": 26.0924517,
+    "fotograf_per_s": 11.497578052429622,
+    "model_acilis_ms": 504.3529,
+    "on_isleme_ms_ort": 27.949513,
+    "kodlama_ms_ort": 81.17863533333333,
+    "etiketleme_ms_ort": 0.50783,
+    "pil_once": 100,
+    "pil_sonra": 100,
+    "termal_durum": 0
+  },
+  "yol_a": {
+    "n": 300,
+    "p50_ms": 0.6545,
+    "p95_ms": 1.4435,
+    "p99_ms": 2.9145,
+    "std_ms": 0.4462331472652185,
+    "adimlar_medyan_ms": {
+      "normalize": 0.0324,
+      "conceptMatch": 0.3342,
+      "fts": 0.2218,
+      "rankA": 0.0369
+    }
+  },
+  "yol_a_sonunda_metin_modeli_yuklu": false,
+  "yol_b_soguk_ms": 391.7796,
+  "yol_b": {
+    "n": 300,
+    "p50_ms": 19.8074,
+    "p95_ms": 22.6115,
+    "p99_ms": 31.9221,
+    "std_ms": 7.8961711537625865,
+    "adimlar_medyan_ms": {
+      "normalize": 0.0426,
+      "textEncode": 19.4918,
+      "similarity": 0.1895,
+      "topK": 0.0475
+    }
+  },
+  "hibrit": {
+    "n": 300,
+    "p50_ms": 20.460499999999996,
+    "p95_ms": 51.3362,
+    "p99_ms": 90.79319999999998,
+    "std_ms": 12.974089858542607,
+    "adimlar_medyan_ms": {
+      "normalize": 0.036,
+      "conceptMatch": 0.2843,
+      "fts": 0.3529,
+      "rankA": 0.0331,
+      "textEncode": 19.4638,
+      "similarity": 0.185,
+      "filterA": 0.0136,
+      "topK": 0.0435,
+      "fusion": 0.0179
+    }
+  },
+  "pss": {
+    "model_yokken_mb": 108.220703125,
+    "metin_modeli_yukluyken_mb": 311.173828125
+  },
+  "e7": {
+    "sorgularda_goruntu_modeli_acilisi": 0,
+    "sorgularda_goruntu_modeli_cagrisi": 0
+  },
+  "oz_sinama": [
+    {
+      "istem": "sahilde gün batımı",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999773393972888
+    },
+    {
+      "istem": "kırmızı araba",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999709239470204
+    },
+    {
+      "istem": "kanepede uyuyan kedi",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999733854164266
+    },
+    {
+      "istem": "karlı dağda çadır",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999502728092892
+    },
+    {
+      "istem": "doğum günü pastası",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999827576844929
+    },
+    {
+      "istem": "istanbul'da vapur",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.999937709225054
+    },
+    {
+      "istem": "ışıklı şehir manzarası, gece",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999544549659077
+    }
+  ],
+  "olceklenme": [
+    {
+      "n": 50,
+      "p50_ms": 0.4968,
+      "p95_ms": 0.5973,
+      "p99_ms": 0.6562,
+      "std_ms": 0.06009738526758049,
+      "vektor": 1000
+    },
+    {
+      "n": 50,
+      "p50_ms": 2.3668,
+      "p95_ms": 2.7415,
+      "p99_ms": 3.2448,
+      "std_ms": 0.36424392047088444,
+      "vektor": 5000
+    },
+    {
+      "n": 50,
+      "p50_ms": 3.8152,
+      "p95_ms": 4.1901,
+      "p99_ms": 4.2541,
+      "std_ms": 0.25666866548918665,
+      "vektor": 10000
+    },
+    {
+      "n": 50,
+      "p50_ms": 20.1134,
+      "p95_ms": 22.1176,
+      "p99_ms": 23.3281,
+      "std_ms": 1.5404648686886697,
+      "vektor": 50000
+    }
+  ]
+}

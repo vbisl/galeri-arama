@@ -1,0 +1,168 @@
+{
+  "cihaz": "HONOR DNY-NX9",
+  "soc": "QTI SM7550",
+  "android": "16",
+  "cekirdek": 8,
+  "ram_mb": 7398,
+  "apk_mb": 345.06160831451416,
+  "metin_modeli_mb": 179.52415466308594,
+  "goruntu_modeli_mb": 103.82380867004395,
+  "model_surumu": 2,
+  "tarih": "2026-12-22T23:02:25.247451",
+  "fotograf_sayisi": 1824,
+  "indeks_bayt": 2803200,
+  "aranan_fotograf": 400,
+  "son_indeksleme": {
+    "fotograf": 233,
+    "cozulemeyen": 0,
+    "silinen": 0,
+    "sure_s": 61.559241852,
+    "fotograf_per_s": 3.7849718903325003,
+    "model_acilis_ms": 401.493542,
+    "on_isleme_ms_ort": 51.44818092703863,
+    "kodlama_ms_ort": 250.71576437339056,
+    "etiketleme_ms_ort": 0.7658152660944206,
+    "pil_once": 58,
+    "pil_sonra": 58,
+    "termal_durum": 1
+  },
+  "en_buyuk_indeksleme": {
+    "fotograf": 233,
+    "cozulemeyen": 0,
+    "silinen": 0,
+    "sure_s": 61.559241852,
+    "fotograf_per_s": 3.7849718903325003,
+    "model_acilis_ms": 401.493542,
+    "on_isleme_ms_ort": 51.44818092703863,
+    "kodlama_ms_ort": 250.71576437339056,
+    "etiketleme_ms_ort": 0.7658152660944206,
+    "pil_once": 58,
+    "pil_sonra": 58,
+    "termal_durum": 1
+  },
+  "yol_a": {
+    "n": 300,
+    "p50_ms": 2.789634,
+    "p95_ms": 5.813906,
+    "p99_ms": 8.136875,
+    "std_ms": 1.5784950327129974,
+    "adimlar_medyan_ms": {
+      "normalize": 0.109063,
+      "conceptMatch": 0.611198,
+      "fts": 1.551823,
+      "rankA": 0.084062
+    }
+  },
+  "yol_a_sonunda_metin_modeli_yuklu": false,
+  "yol_b_soguk_ms": 632.407916,
+  "yol_b": {
+    "n": 300,
+    "p50_ms": 61.958801,
+    "p95_ms": 75.580209,
+    "p99_ms": 87.70109500000001,
+    "std_ms": 7.628749201542207,
+    "adimlar_medyan_ms": {
+      "normalize": 0.079479,
+      "textEncode": 61.25776,
+      "similarity": 0.514323,
+      "topK": 0.092188
+    }
+  },
+  "hibrit": {
+    "n": 300,
+    "p50_ms": 66.247344,
+    "p95_ms": 76.81495,
+    "p99_ms": 81.180732,
+    "std_ms": 4.847151257614653,
+    "adimlar_medyan_ms": {
+      "normalize": 0.080625,
+      "conceptMatch": 0.477864,
+      "fts": 3.026041,
+      "rankA": 0.064531,
+      "textEncode": 61.159219,
+      "similarity": 0.521145,
+      "filterA": 0.007656,
+      "topK": 0.09,
+      "fusion": 0.020468
+    }
+  },
+  "pss": {
+    "model_yokken_mb": 286.0625,
+    "metin_modeli_yukluyken_mb": 459.291015625
+  },
+  "e7": {
+    "sorgularda_goruntu_modeli_acilisi": 0,
+    "sorgularda_goruntu_modeli_cagrisi": 0
+  },
+  "oz_sinama": [
+    {
+      "istem": "sahilde gün batımı",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999751085626797
+    },
+    {
+      "istem": "kırmızı araba",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.999975619496641
+    },
+    {
+      "istem": "kanepede uyuyan kedi",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999642623303934
+    },
+    {
+      "istem": "karlı dağda çadır",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999541542571517
+    },
+    {
+      "istem": "doğum günü pastası",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999798442082953
+    },
+    {
+      "istem": "istanbul'da vapur",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999549570217384
+    },
+    {
+      "istem": "ışıklı şehir manzarası, gece",
+      "token_ayni": true,
+      "kosinus_pc_fp32": 0.9999475705184734
+    }
+  ],
+  "olceklenme": [
+    {
+      "n": 50,
+      "p50_ms": 0.960834,
+      "p95_ms": 1.045677,
+      "p99_ms": 1.116875,
+      "std_ms": 0.23620030239552278,
+      "vektor": 1000
+    },
+    {
+      "n": 50,
+      "p50_ms": 4.572136,
+      "p95_ms": 4.90651,
+      "p99_ms": 4.999896,
+      "std_ms": 0.20031674455663961,
+      "vektor": 5000
+    },
+    {
+      "n": 50,
+      "p50_ms": 9.025312,
+      "p95_ms": 9.49401,
+      "p99_ms": 10.659375,
+      "std_ms": 0.366938900925704,
+      "vektor": 10000
+    },
+    {
+      "n": 50,
+      "p50_ms": 44.246614,
+      "p95_ms": 45.588959,
+      "p99_ms": 45.992083,
+      "std_ms": 0.759206878023096,
+      "vektor": 50000
+    }
+  ]
+}
